@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Delightful Cake Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+    font-family: 'Comfortaa', cursive; /* A round, friendly, slightly playful font */
+    background: linear-gradient(to bottom right, #fdf8e6, #e6fdf8); /* Soft, natural gradient */
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.order-box {
+    background: #ffffff;
+    padding: 35px;
+    width: 400px;
+    border-radius: 20px; /* More rounded, pebble-like corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Slightly softer, more spread-out shadow */
+    text-align: center;
+    border: 1px solid #e0d9c4; /* Subtle, natural border */
+}
+
+h2 {
+    font-family: 'Amatic SC', cursive; /* A tall, handwritten, whimsical font for the title */
+    color: #8b4513; /* Rich, earthy brown */
+    margin-bottom: 25px;
+    font-size: 3em; /* Very large and expressive title */
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Very subtle text shadow */
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #6a6a6a;
+    text-align: left;
+    font-size: 1.1em;
+}
+
+.cake-options-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Keep centered, but allow flex-basis to control layout */
+    gap: 18px; /* Slightly more gap */
+    margin-bottom: 25px;
+}
+
+.cake-option {
+    flex-basis: 45%; /* Keep two per row */
+    text-align: center;
+    padding: 15px;
+    border: 2px solid #e9e5d7; /* Soft, light border */
+    border-radius: 15px; /* Rounded rectangles for options */
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* More bouncy transition */
+    background-color: #fcfbf6; /* Creamy background */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    position: relative; /* Needed for subtle shadow on hover */
+}
+
+.cake-option:hover {
+    border-color: #d8b88d; /* Warm, light brown highlight */
+    transform: translateY(-5px) rotateZ(-1deg); /* Slight lift and rotation for playfulness */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.cake-option img {
+    width: 110px; /* Slightly larger images */
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%; /* Back to circular images */
+    margin-bottom: 10px;
+    border: 3px solid #f8f0dd; /* Frame around images */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cake-option span {
+    display: block;
+    font-weight: 800; /* Very bold flavor names */
+    color: #4a4a4a;
+    margin-bottom: 5px;
+    font-size: 1.15em;
+}
+
+.cake-option small {
+    display: block;
+    color: #999;
+    font-size: 0.9em;
+}
+
+input[type="radio"].hidden-radio {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+input[type="radio"].hidden-radio:checked + .cake-option {
+    border-color: #a0522d; /* Earthy red-brown for selection */
+    background-color: #fff9e6; /* Very light, warm cream for selection */
+    box-shadow: 0 0 12px rgba(160, 82, 45, 0.4); /* Matching shadow for selected item */
+    transform: translateY(-3px) rotateZ(0deg); /* Selected item sits slightly lifted */
+}
+
+input[type="number"],
+select {
+    width: calc(100% - 24px); /* Adjust width to account for padding and border */
+    padding: 12px;
+    margin-top: 8px;
+    border: 2px solid #dcdcdc; /* Slightly thicker, softer border */
+    border-radius: 8px; /* Slightly rounded */
+    font-size: 1.05em;
+    color: #333;
+    background-color: #fdfdfd;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08); /* Inner shadow for depth */
+}
+
+button {
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: #a0522d; /* Matches the selection highlight */
+    color: #fff;
+    border: none;
+    border-radius: 30px; /* Pill-shaped button */
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(160, 82, 45, 0.3); /* Button shadow */
+}
+
+button:hover {
+    background-color: #8b4513; /* Darker brown on hover */
+    transform: translateY(-3px); /* More pronounced lift on hover */
+    box-shadow: 0 8px 20px rgba(160, 82, 45, 0.4);
+}
+
+#bill {
+    color: #4b8b52; /* A natural, forest green for the bill */
+    margin-top: 30px;
+    font-size: 1.5em;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+    </style>
+</head>
+<body>
+<div class="order-box">
+    <h2>Your Dream Cake Can Be Ordered Here</h2>
+    <label>Choose Your Cake Flavor:</label>
+    <div class="cake-options-container">
+        <input type="radio" id="chocolate" name="flavor" value="350" class="hidden-radio" checked>
+        <label for="chocolate" class="cake-option">
+            <img src="chococake.jpeg" alt="Rich Chocolate Cake">
+            <span>Chocolate</span>
+            <small>₹350</small>
+        </label>
+
+        <input type="radio" id="vanilla" name="flavor" value="300" class="hidden-radio">
+        <label for="vanilla" class="cake-option">
+            <img src="vannila.webp" alt="Classic Vanilla Cake">
+            <span>Vanilla</span>
+            <small>₹300</small>
+        </label>
+
+        <input type="radio" id="blackforest" name="flavor" value="400" class="hidden-radio">
+        <label for="blackforest" class="cake-option">
+            <img src="black.jpg" alt="Decadent Black Forest Cake">
+            <span>Black Forest</span>
+            <small>₹400</small>
+        </label>
+
+        <input type="radio" id="strawberry" name="flavor" value="380" class="hidden-radio">
+        <label for="strawberry" class="cake-option">
+            <img src="straw.jpg" alt="Sweet Strawberry Cake">
+            <span>Strawberry</span>
+            <small>₹380</small>
+        </label>
+    </div>
+
+    <label for="qty">Quantity:</label>
+    <input type="number" id="qty" min="1" value="1">
+
+    <label for="size">Cake Size:</label>
+    <select id="size">
+        <option value="1">Small (No Extra)</option>
+        <option value="1.2">Medium (+20%)</option>
+        <option value="1.5">Large (+50%)</option>
+    </select>
+
+    <button onclick="calcBill()">Calculate Your Bill</button>
+    <div id="bill"></div>
+</div>
+<script>
+function calcBill() {
+    let base = parseFloat(document.querySelector('input[name="flavor"]:checked').value);
+    let qty = parseInt(document.getElementById('qty').value) || 1;
+    let size = parseFloat(document.getElementById('size').value);
+    let total = base * size * qty;
+    document.getElementById('bill').innerHTML = "Total Bill: ₹" + total.toFixed(2);
+}
+</script>
+</body>
+</html>
